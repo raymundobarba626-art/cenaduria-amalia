@@ -1,0 +1,227 @@
+{% extends 'restaurante/base.html' %}
+{% load static %}
+
+{% block title %}
+Nuestro Menú | Cenaduría Amalia
+{% endblock %}
+
+{% block contenido %}
+
+<section class="menu-hero">
+
+    <div class="contenedor">
+
+        <h1>Nuestro menú</h1>
+
+        <p>
+            Descubre nuestros platillos tradicionales,
+            preparados con el auténtico sabor casero.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="contenedor menu-contenedor">
+
+    <div class="menu-herramientas">
+
+        <form method="GET"
+              action="{% url 'menu' %}"
+              class="buscador">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="search"
+                   name="q"
+                   placeholder="Buscar platillo..."
+                   aria-label="Buscar platillo"
+                   value="{{ busqueda }}">
+
+            {% if categoria_actual %}
+
+                <input type="hidden"
+                       name="categoria"
+                       value="{{ categoria_actual }}">
+
+            {% endif %}
+
+            <button type="submit">Buscar</button>
+
+        </form>
+
+
+        <div class="filtros">
+
+            <a href="{% url 'menu' %}?q={{ busqueda|urlencode }}"
+               class="filtro {% if not categoria_actual %}activo{% endif %}">
+
+                <i class="fa-solid fa-border-all"></i>
+
+                Todos
+
+            </a>
+
+            {% for categoria in categorias %}
+
+                <a href="{% url 'menu' %}?categoria={{ categoria.id }}&q={{ busqueda|urlencode }}"
+                   class="filtro {% if categoria_actual == categoria.id|stringformat:'s' %}activo{% endif %}">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    {{ categoria.nombre }}
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-resultados">
+
+        <p>
+
+            {{ productos|length }}
+
+            platillo{{ productos|length|pluralize:"s" }}
+            encontrado{{ productos|length|pluralize:"s" }}
+
+        </p>
+
+        {% if busqueda or categoria_actual %}
+
+            <a href="{% url 'menu' %}">
+                Limpiar filtros
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="productos-grid">
+
+        {% for producto in productos %}
+
+            <article class="producto-card">
+
+                <div class="producto-imagen">
+
+                    {% if producto.imagen %}
+
+                        <img src="{{ producto.imagen.url }}"
+                             alt="{{ producto.nombre }}"
+                             loading="lazy"
+                             class="imagen-recurso">
+
+                    {% else %}
+
+                        <img src="{% static 'restaurante/img/antojitos.jpg' %}"
+                             alt="{{ producto.nombre }}"
+                             class="imagen-recurso">
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="producto-info">
+
+                    {% if producto.categoria %}
+
+                        <span class="producto-categoria">
+
+                            {{ producto.categoria.nombre }}
+
+                        </span>
+
+                    {% endif %}
+
+                    <h3>{{ producto.nombre|capfirst }}</h3>
+
+                    <p>{{ producto.descripcion }}</p>
+
+                    <strong class="producto-precio">
+
+                        ${{ producto.precio|floatformat:2 }} MXN
+
+                    </strong>
+
+                    <div class="producto-acciones">
+
+                        {% if producto.disponible %}
+
+                            <span class="disponible">
+
+                                <i class="fa-solid fa-check"></i>
+
+                                Disponible
+
+                            </span>
+
+                            {% if not user.is_staff %}
+
+                                <form method="POST"
+                                      action="{% url 'agregar_carrito' 'producto' producto.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="boton-vino">
+
+                                        <i class="fa-solid fa-plus"></i>
+
+                                        Agregar
+
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <span class="no-disponible">
+
+                                Agotado
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="estado-vacio">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <h3>No encontramos platillos</h3>
+
+                <p>Intenta realizar otra búsqueda.</p>
+
+                <a href="{% url 'menu' %}"
+                   class="boton-vino">
+
+                    Ver todo el menú
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

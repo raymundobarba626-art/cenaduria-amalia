@@ -1,0 +1,368 @@
+{% extends 'restaurante/panel_base.html' %}
+
+{% block title %}
+Pedidos | Amalia ADMIN
+{% endblock %}
+
+{% block panel_titulo %}
+Administrar pedidos
+{% endblock %}
+
+{% block panel_subtitulo %}
+Consulta y administra las órdenes de tus clientes.
+{% endblock %}
+
+{% block panel_contenido %}
+
+
+<!-- ESTADÍSTICAS -->
+
+<div class="pedidos-estadisticas">
+
+    <div class="admin-estadistica">
+
+        <i class="fa-solid fa-receipt"></i>
+
+        <div>
+            <p>Pedidos totales</p>
+            <strong>{{ total_pedidos }}</strong>
+        </div>
+
+    </div>
+
+    <div class="admin-estadistica">
+
+        <i class="fa-regular fa-calendar"></i>
+
+        <div>
+            <p>Pedidos de hoy</p>
+            <strong>{{ total_hoy }}</strong>
+        </div>
+
+    </div>
+
+    <div class="admin-estadistica">
+
+        <i class="fa-regular fa-clock"></i>
+
+        <div>
+            <p>Pendientes</p>
+            <strong>{{ total_pendientes }}</strong>
+        </div>
+
+    </div>
+
+    <div class="admin-estadistica">
+
+        <i class="fa-solid fa-fire-burner"></i>
+
+        <div>
+            <p>En preparación</p>
+            <strong>{{ total_preparando }}</strong>
+        </div>
+
+    </div>
+
+    <div class="admin-estadistica">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <div>
+            <p>Entregados</p>
+            <strong>{{ total_entregados }}</strong>
+        </div>
+
+    </div>
+
+    <div class="admin-estadistica">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <div>
+
+            <p>Pedidos de hoy entregados</p>
+
+            <strong>
+                ${{ ventas_hoy|floatformat:2 }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LISTADO DE PEDIDOS -->
+
+<div class="admin-tarjeta">
+
+    <div class="platillos-encabezado">
+
+        <div>
+
+            <h2>
+
+                <i class="fa-solid fa-list"></i>
+
+                Pedidos registrados
+
+            </h2>
+
+            <p>Consulta las órdenes recibidas.</p>
+
+        </div>
+
+        <a href="{% url 'administrar_pedidos' %}"
+           class="boton-vino">
+
+            <i class="fa-solid fa-arrows-rotate"></i>
+
+            Actualizar pedidos
+
+        </a>
+
+    </div>
+
+
+    <!-- BUSCADOR Y FILTROS -->
+
+    <form method="GET"
+          class="platillos-filtros">
+
+        <div class="admin-campo">
+
+            <label for="q">Buscar pedido</label>
+
+            <input type="search"
+                   id="q"
+                   name="q"
+                   value="{{ busqueda }}"
+                   placeholder="Número, cliente o teléfono">
+
+        </div>
+
+        <div class="admin-campo">
+
+            <label for="estado">Estado</label>
+
+            <select name="estado" id="estado">
+
+                <option value="">Todos los estados</option>
+
+                {% for valor, etiqueta in estados %}
+
+                    <option value="{{ valor }}"
+                        {% if estado_actual == valor %}
+                            selected
+                        {% endif %}>
+
+                        {{ etiqueta }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="admin-campo">
+
+            <label for="fecha">Fecha</label>
+
+            <input type="date"
+                   id="fecha"
+                   name="fecha"
+                   value="{{ fecha_actual }}">
+
+        </div>
+
+        <button type="submit"
+                class="boton-vino">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Buscar
+
+        </button>
+
+        <a href="{% url 'administrar_pedidos' %}"
+           class="admin-boton-secundario">
+
+            Limpiar
+
+        </a>
+
+    </form>
+
+
+    <!-- TABLA DE PEDIDOS -->
+
+    <div class="admin-tabla-contenedor">
+
+        <table class="admin-tabla">
+
+            <thead>
+
+                <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Tipo de pedido</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for pedido in pedidos %}
+
+                    <tr>
+
+                        <td>
+
+                            <strong class="pedido-numero">
+
+                                #{{ pedido.id }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                {{ pedido.nombre_cliente }}
+
+                            </strong>
+
+                            <small>
+
+                                {{ pedido.telefono }}
+
+                            </small>
+
+                        </td>
+
+                        <td>
+
+                            {{ pedido.fecha|date:"d/m/Y" }}
+
+                            <small>
+
+                                {{ pedido.fecha|time:"H:i" }}
+
+                            </small>
+
+                        </td>
+
+                        <td>
+
+                            {{ pedido.get_tipo_pedido_display }}
+
+                        </td>
+
+                        <td>
+
+                            <strong class="precio-admin">
+
+                                ${{ pedido.total|floatformat:2 }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <span class="pedido-estado estado-{{ pedido.estado }}">
+
+                                {{ pedido.get_estado_display }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'detalle_pedido_admin' pedido.id %}"
+                               class="boton-vino">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                                Ver detalle
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="7"
+                            class="admin-tabla-vacia">
+
+                            No se encontraron pedidos.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- PAGINACIÓN -->
+
+    {% if pedidos.paginator.num_pages > 1 %}
+
+        <div class="pedidos-paginacion">
+
+            {% if pedidos.has_previous %}
+
+                <a href="?page={{ pedidos.previous_page_number }}&{{ parametros }}"
+                   class="admin-boton-secundario">
+
+                    Anterior
+
+                </a>
+
+            {% endif %}
+
+            <span>
+
+                Página {{ pedidos.number }}
+                de {{ pedidos.paginator.num_pages }}
+
+            </span>
+
+            {% if pedidos.has_next %}
+
+                <a href="?page={{ pedidos.next_page_number }}&{{ parametros }}"
+                   class="admin-boton-secundario">
+
+                    Siguiente
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

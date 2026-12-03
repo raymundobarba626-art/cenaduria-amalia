@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar teléfonos | Cenaduría Amalia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f0e5;
+            color: #3d2520;
+        }
+
+        header {
+            background: #641e1e;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        main {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #00000015;
+        }
+
+        h2 {
+            color: #641e1e;
+            text-align: center;
+        }
+
+        .descripcion {
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 22px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5c3b6;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button, .volver {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #641e1e;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover, .volver:hover {
+            background: #7d2b2b;
+        }
+
+        .mensaje {
+            padding: 10px;
+            margin-top: 15px;
+            background: #f1e4d8;
+            border-radius: 6px;
+        }
+
+        footer {
+            background: #641e1e;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🍲 Cenaduría Amalia</h1>
+    </header>
+
+    <main>
+        <section class="tarjeta">
+            <h2>Editar números de contacto</h2>
+
+            <p class="descripcion">
+                Desde aquí puedes actualizar los teléfonos que se muestran
+                en la página de Contacto.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="mensaje">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="telefono_ordenes">
+                    Teléfono de Cenaduría Amalia
+                </label>
+
+                <input
+                    type="tel"
+                    id="telefono_ordenes"
+                    name="telefono_ordenes"
+                    value="{{ configuracion.telefono_ordenes }}"
+                    maxlength="20"
+                    placeholder="Número para realizar pedidos"
+                >
+
+                <label for="telefono_repartidor">
+                    Teléfono del repartidor externo
+                </label>
+
+                <input
+                    type="tel"
+                    id="telefono_repartidor"
+                    name="telefono_repartidor"
+                    value="{{ configuracion.telefono_repartidor }}"
+                    maxlength="20"
+                    placeholder="Número del repartidor"
+                >
+
+                <button type="submit">Guardar cambios</button>
+            </form>
+
+            <a class="volver"
+               href="{% url 'panel_administrador' %}">
+                Volver al panel
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        Cenaduría Amalia · Sabor tradicional mexicano
+    </footer>
+</body>
+</html>

@@ -1,0 +1,230 @@
+{% extends 'restaurante/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'restaurante/css/administracion.css' %}">
+
+<link rel="stylesheet"
+      href="{% static 'restaurante/css/platillos.css' %}">
+
+<link rel="stylesheet"
+      href="{% static 'restaurante/css/pedidos.css' %}">
+
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+
+        <div class="admin-marca">
+
+            <i class="fa-solid fa-bowl-food"></i>
+
+            <h2>Amalia ADMIN</h2>
+
+            <p>Panel de administración</p>
+
+        </div>
+
+
+        <div class="admin-usuario">
+
+            <div class="admin-avatar">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <div>
+
+                <strong>{{ user.username }}</strong>
+
+                <small>Administrador</small>
+
+            </div>
+
+        </div>
+
+
+        <nav class="admin-nav">
+
+            <span class="admin-nav-titulo">
+
+                GENERAL
+
+            </span>
+
+            <a href="{% url 'panel_administrador' %}"
+               class="{% if request.resolver_match.url_name == 'panel_administrador' %}activo{% endif %}">
+
+                <i class="fa-solid fa-chart-pie"></i>
+                Resumen general
+
+            </a>
+
+
+            <span class="admin-nav-titulo">
+
+                ADMINISTRACIÓN
+
+            </span>
+
+            <a href="{% url 'administrar_pedidos' %}"
+               class="{% if 'pedido' in request.resolver_match.url_name %}activo{% endif %}">
+
+                <i class="fa-solid fa-receipt"></i>
+                Pedidos
+
+            </a>
+
+
+            <a href="{% url 'administrar_mensajes' %}"
+               class="{% if request.resolver_match.url_name == 'administrar_mensajes' %}activo{% endif %}">
+
+                <i class="fa-regular fa-comments"></i>
+
+                Mensajes
+
+                <span class="admin-chat-contador"
+                      id="contadorMensajesAdmin"
+                      data-url="{% url 'chat_admin_notificaciones' %}"
+                      hidden>0</span>
+
+            </a>
+
+
+            <a href="{% url 'administrar_platillos' %}"
+               class="{% if request.resolver_match.url_name == 'administrar_platillos' or 'producto' in request.resolver_match.url_name %}activo{% endif %}">
+
+                <i class="fa-solid fa-utensils"></i>
+                Platillos
+
+            </a>
+
+
+            <a href="{% url 'administrar_categorias' %}"
+               class="{% if 'categoria' in request.resolver_match.url_name %}activo{% endif %}">
+
+                <i class="fa-solid fa-layer-group"></i>
+                Categorías
+
+            </a>
+
+
+            <a href="{% url 'administrar_promociones' %}"
+               class="{% if 'promocion' in request.resolver_match.url_name %}activo{% endif %}">
+
+                <i class="fa-solid fa-tags"></i>
+                Promociones
+
+            </a>
+
+
+            <a href="{% url 'administrar_opiniones' %}"
+               class="{% if request.resolver_match.url_name == 'administrar_opiniones' %}activo{% endif %}">
+
+                <i class="fa-solid fa-star"></i>
+                Opiniones
+
+            </a>
+
+
+            <span class="admin-nav-titulo">
+
+                CONFIGURACIÓN
+
+            </span>
+
+
+            <a href="{% url 'editar_horario' %}">
+
+                <i class="fa-regular fa-clock"></i>
+                Horarios
+
+            </a>
+
+
+            <a href="{% url 'editar_telefonos' %}">
+
+                <i class="fa-solid fa-phone"></i>
+                Teléfonos
+
+            </a>
+
+
+            <a href="{% url 'inicio' %}">
+
+                <i class="fa-solid fa-globe"></i>
+                Ver página web
+
+            </a>
+
+
+            <form method="POST"
+                  action="{% url 'cerrar_sesion' %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="admin-cerrar-sesion">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Cerrar sesión
+
+                </button>
+
+            </form>
+
+        </nav>
+
+    </aside>
+
+
+    <section class="admin-contenido">
+
+        <div class="admin-encabezado">
+
+            <div>
+
+                <h1>
+
+                    {% block panel_titulo %}
+                        Administración
+                    {% endblock %}
+
+                </h1>
+
+                <p>
+
+                    {% block panel_subtitulo %}
+                        Gestiona tu negocio desde un solo lugar.
+                    {% endblock %}
+
+                </p>
+
+            </div>
+
+            <span class="admin-identificador">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Acceso administrativo
+
+            </span>
+
+        </div>
+
+
+        {% block panel_contenido %}{% endblock %}
+
+    </section>
+
+</div>
+
+{% endblock %}

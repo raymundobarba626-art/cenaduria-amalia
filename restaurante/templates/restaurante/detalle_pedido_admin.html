@@ -1,0 +1,421 @@
+{% extends 'restaurante/panel_base.html' %}
+
+{% block title %}
+Pedido #{{ pedido.id }} | Amalia ADMIN
+{% endblock %}
+
+{% block panel_titulo %}
+Pedido #{{ pedido.id }}
+{% endblock %}
+
+{% block panel_subtitulo %}
+Consulta la información y actualiza el estado del pedido.
+{% endblock %}
+
+{% block panel_contenido %}
+
+
+<div class="pedido-admin-superior">
+
+    <a href="{% url 'administrar_pedidos' %}"
+       class="admin-boton-secundario">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Regresar a pedidos
+
+    </a>
+
+    <button type="button"
+            onclick="window.print()"
+            class="boton-vino">
+
+        <i class="fa-solid fa-print"></i>
+
+        Imprimir pedido
+
+    </button>
+
+</div>
+
+
+<div class="pedido-admin-layout">
+
+    <div>
+
+        <!-- INFORMACIÓN DEL CLIENTE -->
+
+        <div class="admin-tarjeta">
+
+            <h2>
+
+                <i class="fa-regular fa-user"></i>
+
+                Información del cliente
+
+            </h2>
+
+            <div class="pedido-datos-grid">
+
+                <div>
+
+                    <span>Nombre completo</span>
+
+                    <strong>{{ pedido.nombre_cliente }}</strong>
+
+                </div>
+
+                <div>
+
+                    <span>Teléfono</span>
+
+                    <strong>{{ pedido.telefono }}</strong>
+
+                </div>
+
+                <div>
+
+                    <span>Fecha del pedido</span>
+
+                    <strong>
+
+                        {{ pedido.fecha|date:"d/m/Y H:i" }}
+
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Tipo de pedido</span>
+
+                    <strong>
+
+                        {{ pedido.get_tipo_pedido_display }}
+
+                    </strong>
+
+                </div>
+
+                {% if pedido.cliente %}
+
+                    <div>
+
+                        <span>Usuario registrado</span>
+
+                        <strong>
+
+                            {{ pedido.cliente.username }}
+
+                        </strong>
+
+                    </div>
+
+                {% endif %}
+
+                {% if pedido.direccion %}
+
+                    <div>
+
+                        <span>Dirección</span>
+
+                        <strong>
+
+                            {{ pedido.direccion }}
+
+                        </strong>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            {% if pedido.notas %}
+
+                <div class="pedido-notas">
+
+                    <strong>
+
+                        <i class="fa-solid fa-note-sticky"></i>
+
+                        Indicaciones del cliente
+
+                    </strong>
+
+                    <p>{{ pedido.notas }}</p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PRODUCTOS DEL PEDIDO -->
+
+        <div class="admin-tarjeta">
+
+            <h2>
+
+                <i class="fa-solid fa-utensils"></i>
+
+                Platillos solicitados
+
+            </h2>
+
+            <div class="admin-tabla-contenedor">
+
+                <table class="admin-tabla">
+
+                    <thead>
+
+                        <tr>
+                            <th>Artículo</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for detalle in pedido.detalles.all %}
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+
+                                        {{ detalle.nombre_producto }}
+
+                                    </strong>
+
+                                    {% if detalle.promocion %}
+
+                                        <small>Promoción</small>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {{ detalle.cantidad }}
+
+                                </td>
+
+                                <td>
+
+                                    ${{ detalle.precio_unitario|floatformat:2 }}
+
+                                </td>
+
+                                <td>
+
+                                    <strong>
+
+                                        ${{ detalle.subtotal|floatformat:2 }}
+
+                                    </strong>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="resumen-total">
+
+                <span>Total del pedido</span>
+
+                <strong>
+
+                    ${{ pedido.total|floatformat:2 }} MXN
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ESTADO DEL PEDIDO -->
+
+    <aside class="admin-tarjeta pedido-estado-panel">
+
+        <h2>
+
+            <i class="fa-solid fa-receipt"></i>
+
+            Estado del pedido
+
+        </h2>
+
+        <div class="pedido-estado-actual">
+
+            <span class="pedido-estado estado-{{ pedido.estado }}">
+
+                {{ pedido.get_estado_display }}
+
+            </span>
+
+        </div>
+
+        <p class="pedido-actualizacion">
+
+            Última actualización:
+
+            {{ pedido.actualizado|date:"d/m/Y H:i" }}
+
+        </p>
+
+
+        {% if opciones_estado %}
+
+            <form method="POST"
+                  action="{% url 'cambiar_estado_pedido' pedido.id %}"
+                  id="formEstadoPedido">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="estado_anterior"
+                       value="{{ pedido.estado }}">
+
+                <div class="admin-campo">
+
+                    <label for="estado">
+
+                        Cambiar estado
+
+                    </label>
+
+                    <select name="estado"
+                            id="estado"
+                            required>
+
+                        <option value="">
+
+                            Selecciona un estado
+
+                        </option>
+
+                        {% for valor, etiqueta in opciones_estado %}
+
+                            <option value="{{ valor }}">
+
+                                {{ etiqueta }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                        class="boton-vino boton-comprar">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Actualizar estado
+
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <div class="pedido-finalizado">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Este pedido está finalizado y no puede cambiar de estado.
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- INFORMACIÓN DE PAGO -->
+
+        <div class="pedido-pago-admin">
+
+            <i class="fa-solid fa-money-bill-wave"></i>
+
+            <div>
+
+                <strong>Pago presencial</strong>
+
+                <p>
+
+                    Importe a cobrar:
+
+                    ${{ pedido.total|floatformat:2 }} MXN
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const formulario = document.getElementById(
+        "formEstadoPedido"
+    );
+
+    const estado = document.getElementById(
+        "estado"
+    );
+
+    if (formulario && estado) {
+
+        formulario.addEventListener("submit", function (evento) {
+
+            if (estado.value === "cancelado") {
+
+                const confirmar = confirm(
+                    "¿Estás seguro de cancelar este pedido?"
+                );
+
+                if (!confirmar) {
+
+                    evento.preventDefault();
+
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

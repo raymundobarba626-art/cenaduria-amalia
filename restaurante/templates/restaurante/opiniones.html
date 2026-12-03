@@ -1,0 +1,339 @@
+{% extends 'restaurante/base.html' %}
+{% load static %}
+
+{% block title %}
+Opiniones | Cenaduría Amalia
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'restaurante/css/opiniones.css' %}">
+
+{% endblock %}
+
+{% block contenido %}
+
+<!-- ENCABEZADO -->
+
+<section class="opiniones-hero">
+
+    <div class="contenedor">
+
+        <span>EXPERIENCIAS DE NUESTROS CLIENTES</span>
+
+        <h1>Tu opinión nos importa</h1>
+
+        <p>
+            Cada experiencia nos ayuda a seguir ofreciendo
+            el auténtico sabor de la cocina mexicana.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- RESUMEN DE CALIFICACIONES -->
+
+<section class="contenedor seccion">
+
+    <div class="opiniones-resumen">
+
+        <div class="opiniones-promedio">
+
+            <i class="fa-solid fa-star"></i>
+
+            {% if total_calificadas %}
+
+                <strong>
+                    {{ promedio|floatformat:1 }}
+                    <small>/ 5</small>
+                </strong>
+
+            {% else %}
+
+                <strong>Sin calificaciones</strong>
+
+            {% endif %}
+
+            <p>
+                {{ total_calificadas }} calificaciones
+            </p>
+
+            <span>
+                {{ total_opiniones }} opiniones publicadas
+            </span>
+
+        </div>
+
+
+        <div class="opiniones-distribucion">
+
+            <h2>Calificaciones de nuestros clientes</h2>
+
+            {% for item in distribucion %}
+
+                <div class="calificacion-fila">
+
+                    <span>
+                        {{ item.estrella }}
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+
+                    <div class="calificacion-barra">
+
+                        <div style="width: {{ item.porcentaje }}%;">
+                        </div>
+
+                    </div>
+
+                    <strong>{{ item.cantidad }}</strong>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- FORMULARIO DE OPINIONES -->
+
+    {% if user.is_authenticated and not user.is_staff %}
+
+        <div class="opinion-formulario">
+
+            <h2>Comparte tu experiencia</h2>
+
+            <p>
+                ¿Qué te pareció nuestro servicio y nuestros platillos?
+            </p>
+
+            <form method="POST"
+                  action="{% url 'opiniones' %}">
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                <fieldset class="estrellas-campo">
+
+                    <legend>Tu calificación</legend>
+
+                    <div class="estrellas-selector">
+
+                        {% for radio in form.calificacion %}
+
+                            {{ radio.tag }}
+
+                            <label for="{{ radio.id_for_label }}"
+                                   title="{{ radio.choice_label }}">
+
+                                ★
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {{ form.calificacion.errors }}
+
+                </fieldset>
+
+
+                <div class="opinion-campo">
+
+                    <label for="{{ form.comentario.id_for_label }}">
+
+                        Tu comentario
+
+                    </label>
+
+                    {{ form.comentario }}
+
+                    {{ form.comentario.errors }}
+
+                </div>
+
+
+                <button type="submit"
+                        class="boton-vino opinion-publicar">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Publicar opinión
+
+                </button>
+
+            </form>
+
+        </div>
+
+    {% elif not user.is_authenticated %}
+
+        <div class="opinion-formulario">
+
+            <h2>¿Ya nos visitaste?</h2>
+
+            <p>
+                Inicia sesión y comparte tu experiencia
+                con otros clientes.
+            </p>
+
+            <a href="{% url 'login' %}"
+               class="boton-vino">
+
+                Iniciar sesión
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- LISTADO DE OPINIONES -->
+
+    <div class="titulo-seccion">
+
+        <span></span>
+
+        <h2>Opiniones de clientes</h2>
+
+        <span></span>
+
+    </div>
+
+
+    <div class="opiniones-grid">
+
+        {% for opinion in opiniones %}
+
+            <article class="opinion-card">
+
+                <div class="opinion-usuario">
+
+                    <div class="opinion-avatar">
+
+                        {{ opinion.cliente.username|first|upper }}
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+
+                            {{ opinion.cliente.first_name|default:opinion.cliente.username }}
+
+                        </h3>
+
+                        <span>
+
+                            {{ opinion.fecha|date:"d/m/Y" }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                {% if opinion.calificacion %}
+
+                    <div class="opinion-estrellas"
+                         aria-label="{{ opinion.calificacion }} de 5 estrellas">
+
+                        {% for numero in "12345" %}
+
+                            {% if forloop.counter <= opinion.calificacion %}
+
+                                <i class="fa-solid fa-star"></i>
+
+                            {% else %}
+
+                                <i class="fa-regular fa-star"></i>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <span class="opinion-sin-calificacion">
+
+                        Sin calificación registrada
+
+                    </span>
+
+                {% endif %}
+
+
+                <p class="opinion-comentario">
+
+                    {{ opinion.comentario }}
+
+                </p>
+
+
+                {% if user == opinion.cliente and not user.is_staff %}
+
+                    <div class="opinion-acciones">
+
+                        <a href="{% url 'editar_opinion' opinion.id %}"
+                           class="opinion-editar">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                            Editar
+
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'eliminar_opinion' opinion.id %}"
+                              onsubmit="return confirm('¿Deseas eliminar tu opinión?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="opinion-eliminar">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                Eliminar
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="estado-vacio">
+
+                <i class="fa-regular fa-star"></i>
+
+                <h3>Todavía no hay opiniones</h3>
+
+                <p>
+                    Sé el primero en compartir tu experiencia.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

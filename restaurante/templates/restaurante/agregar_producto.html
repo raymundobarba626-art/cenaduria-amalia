@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar y modificar platillos | Cenaduría Amalia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8ed;
+            color: #493020;
+        }
+
+        header {
+            background: #702f20;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px #00000012;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #702f20;
+        }
+
+        .seccion-formulario {
+            padding-bottom: 30px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid #eadbca;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #decbb8;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #d99a45;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            background: #702f20;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: #91432c;
+        }
+
+        .boton-modificar {
+            background: #a66b21;
+        }
+
+        .boton-modificar:hover {
+            background: #845019;
+        }
+
+        .mensajes {
+            margin-bottom: 20px;
+        }
+
+        .mensaje {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #e7f5e8;
+            color: #256029;
+        }
+
+        .error {
+            padding: 12px;
+            border-radius: 8px;
+            background: #ffeded;
+            color: #a00000;
+        }
+
+        .lista-platillos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .platillo {
+            overflow: hidden;
+            border: 1px solid #ead7c0;
+            border-radius: 13px;
+            background: #fffaf3;
+        }
+
+        .platillo img,
+        .sin-imagen {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f2e5d5;
+            color: #80674f;
+        }
+
+        .datos-platillo {
+            padding: 18px;
+        }
+
+        .datos-platillo h3 {
+            margin: 0 0 10px;
+            color: #702f20;
+            font-size: 21px;
+        }
+
+        .precio {
+            font-size: 20px;
+            font-weight: bold;
+            color: #8a4b20;
+        }
+
+        .descripcion {
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .estado {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .disponible {
+            color: #24733a;
+        }
+
+        .no-disponible {
+            color: #a00000;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 30px;
+            color: #702f20;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .vacio {
+            padding: 20px;
+            background: #fff8ed;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 18px 10px;
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Cenaduría Amalia</h1>
+        <p>Administración de platillos</p>
+    </header>
+
+    <main>
+
+        {% if messages %}
+            <div class="mensajes">
+                {% for message in messages %}
+                    <p class="mensaje">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section class="seccion-formulario">
+            <h2>Agregar un nuevo platillo</h2>
+            <p>Completa los datos y selecciona una fotografía de tu comida.</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST"
+                  action="{% url 'agregar_producto' %}"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <label for="nombre">Nombre del platillo</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Ej. Pozole rojo"
+                    required
+                >
+
+                <label for="descripcion">Descripción</label>
+                <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    rows="4"
+                    placeholder="Describe los ingredientes del platillo"
+                ></textarea>
+
+                <label for="precio">Precio en pesos</label>
+                <input
+                    type="number"
+                    id="precio"
+                    name="precio"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ej. 85.00"
+                    required
+                >
+
+                <label for="imagen">Fotografía del platillo</label>
+                <input
+                    type="file"
+                    id="imagen"
+                    name="imagen"
+                    accept="image/*"
+                >
+
+                <button class="boton" type="submit">
+                    ➕ Guardar platillo
+                </button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Platillos registrados</h2>
+            <p>Para cambiar los datos de un platillo, pulsa el botón Modificar.</p>
+
+            {% if productos %}
+                <div class="lista-platillos">
+
+                    {% for producto in productos %}
+                        <article class="platillo">
+
+                            {% if producto.imagen %}
+                                <img
+                                    src="{{ producto.imagen.url }}"
+                                    alt="{{ producto.nombre }}"
+                                >
+                            {% else %}
+                                <div class="sin-imagen">
+                                    Sin fotografía
+                                </div>
+                            {% endif %}
+
+                            <div class="datos-platillo">
+                                <h3>{{ producto.nombre }}</h3>
+
+                                <p class="precio">
+                                    ${{ producto.precio }}
+                                </p>
+
+                                <p class="descripcion">
+                                    {{ producto.descripcion|default:"Sin descripción" }}
+                                </p>
+
+                                {% if producto.disponible %}
+                                    <p class="estado disponible">
+                                        Disponible
+                                    </p>
+                                {% else %}
+                                    <p class="estado no-disponible">
+                                        No disponible
+                                    </p>
+                                {% endif %}
+
+                                <a
+                                    class="boton boton-modificar"
+                                    href="{% url 'editar_producto' producto.id %}"
+                                >
+                                    ✏️ Modificar platillo
+                                </a>
+                            </div>
+
+                        </article>
+                    {% endfor %}
+
+                </div>
+            {% else %}
+                <p class="vacio">
+                    Todavía no hay platillos registrados.
+                    Cuando agregues uno, aparecerá aquí.
+                </p>
+            {% endif %}
+        </section>
+
+        <a class="volver" href="{% url 'panel_administrador' %}">
+            ← Volver al panel de administración
+        </a>
+
+    </main>
+</body>
+</html>

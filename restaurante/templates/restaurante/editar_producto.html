@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificar platillo | Cenaduría Amalia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8ed;
+            color: #493020;
+        }
+
+        header {
+            background: #702f20;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        main {
+            max-width: 680px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px #00000012;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #702f20;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #decbb8;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #d99a45;
+        }
+
+        .fotografia {
+            max-width: 220px;
+            max-height: 180px;
+            object-fit: cover;
+            display: block;
+            margin: 12px 0;
+            border-radius: 10px;
+        }
+
+        .disponible {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .disponible label {
+            margin: 0;
+        }
+
+        .disponible input {
+            width: 18px;
+            height: 18px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #702f20;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #91432c;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 20px;
+            color: #702f20;
+            text-decoration: none;
+        }
+
+        .error {
+            padding: 12px;
+            border-radius: 8px;
+            background: #ffeded;
+            color: #a00000;
+        }
+
+        @media (max-width: 720px) {
+            main {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Cenaduría Amalia</h1>
+        <p>Administración de platillos</p>
+    </header>
+
+    <main>
+        <h2>Modificar platillo</h2>
+        <p>Actualiza la información del platillo seleccionado.</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST"
+              action="{% url 'editar_producto' producto.id %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label for="nombre">Nombre del platillo</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                value="{{ producto.nombre }}"
+                required
+            >
+
+            <label for="descripcion">Descripción</label>
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="4"
+            >{{ producto.descripcion }}</textarea>
+
+            <label for="precio">Precio en pesos</label>
+            <input
+                type="number"
+                id="precio"
+                name="precio"
+                min="0"
+                step="0.01"
+                value="{{ producto.precio }}"
+                required
+            >
+
+            <label for="imagen">Fotografía del platillo</label>
+
+            {% if producto.imagen %}
+                <p>Fotografía actual:</p>
+                <img
+                    class="fotografia"
+                    src="{{ producto.imagen.url }}"
+                    alt="{{ producto.nombre }}"
+                >
+            {% else %}
+                <p>Este platillo no tiene fotografía.</p>
+            {% endif %}
+
+            <input
+                type="file"
+                id="imagen"
+                name="imagen"
+                accept="image/*"
+            >
+
+            <small>Si no seleccionas otra fotografía, se conservará la actual.</small>
+
+            <div class="disponible">
+                <input
+                    type="checkbox"
+                    id="disponible"
+                    name="disponible"
+                    {% if producto.disponible %}checked{% endif %}
+                >
+                <label for="disponible">Platillo disponible en el menú</label>
+            </div>
+
+            <button type="submit">Guardar cambios</button>
+        </form>
+
+        <a class="volver" href="{% url 'agregar_producto' %}">
+            ← Volver a la sección de platillos
+        </a>
+    </main>
+</body>
+</html>

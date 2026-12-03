@@ -1,0 +1,176 @@
+{% extends 'restaurante/panel_base.html' %}
+
+{% block title %}
+Promoción | Amalia ADMIN
+{% endblock %}
+
+{% block panel_titulo %}
+
+    {% if editando %}
+        Editar promoción
+    {% else %}
+        Nueva promoción
+    {% endif %}
+
+{% endblock %}
+
+{% block panel_subtitulo %}
+Configura los datos de tu oferta especial.
+{% endblock %}
+
+{% block panel_contenido %}
+
+<div class="admin-tarjeta">
+
+    <div class="platillos-encabezado">
+
+        <h2>Información de la promoción</h2>
+
+        <a href="{% url 'administrar_promociones' %}"
+           class="admin-boton-secundario">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Regresar
+
+        </a>
+
+    </div>
+
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="admin-formulario">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="admin-form-grid">
+
+            <div class="admin-campo">
+
+                <label>Nombre de la promoción</label>
+
+                {{ form.nombre }}
+                {{ form.nombre.errors }}
+
+            </div>
+
+
+            <div class="admin-campo">
+
+                <label>Precio especial (MXN)</label>
+
+                {{ form.precio }}
+                {{ form.precio.errors }}
+
+            </div>
+
+
+            <div class="admin-campo campo-completo">
+
+                <label>Descripción</label>
+
+                {{ form.descripcion }}
+                {{ form.descripcion.errors }}
+
+            </div>
+
+
+            <div class="admin-campo">
+
+                <label>Fecha de inicio</label>
+
+                {{ form.fecha_inicio }}
+                {{ form.fecha_inicio.errors }}
+
+            </div>
+
+
+            <div class="admin-campo">
+
+                <label>Fecha de finalización</label>
+
+                {{ form.fecha_fin }}
+                {{ form.fecha_fin.errors }}
+
+                <small>
+                    Puedes dejarla vacía si no tiene fecha límite.
+                </small>
+
+            </div>
+
+
+            <div class="admin-campo campo-completo">
+
+                <label>Fotografía de la promoción</label>
+
+                {{ form.imagen }}
+                {{ form.imagen.errors }}
+
+            </div>
+
+        </div>
+
+
+        {% if editando and promocion.imagen %}
+
+            <img src="{{ promocion.imagen.url }}"
+                 class="admin-imagen-preview"
+                 alt="{{ promocion.nombre }}">
+
+        {% endif %}
+
+
+        <div class="seleccion-productos">
+
+            <h3>Platillos incluidos</h3>
+
+            <p>Selecciona los productos de esta promoción.</p>
+
+            {{ form.productos }}
+
+            {{ form.productos.errors }}
+
+        </div>
+
+
+        <label class="admin-check">
+
+            {{ form.activa }}
+
+            Promoción activa
+
+        </label>
+
+        {{ form.activa.errors }}
+
+
+        <div class="admin-form-acciones">
+
+            <button type="submit" class="boton-vino">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                {% if editando %}
+                    Guardar cambios
+                {% else %}
+                    Crear promoción
+                {% endif %}
+
+            </button>
+
+            <a href="{% url 'administrar_promociones' %}"
+               class="admin-boton-secundario">
+
+                Cancelar
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
