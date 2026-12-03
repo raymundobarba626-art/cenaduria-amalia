@@ -1,0 +1,7 @@
+Django==6.1.2
+Pillow
+gunicorn
+whitenoise
+cloudinary
+django-cloudinary-storage
+python-dotenv
