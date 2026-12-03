@@ -1,0 +1,170 @@
+{% extends 'restaurante/base.html' %}
+{% load static %}
+
+{% block title %}
+Promociones | Cenaduría Amalia
+{% endblock %}
+
+{% block contenido %}
+
+<section class="promociones-hero">
+
+    <div class="contenedor">
+
+        <span class="hero-etiqueta">
+            OFERTAS ESPECIALES
+        </span>
+
+        <h1>Nuestras promociones</h1>
+
+        <p>
+            Disfruta el auténtico sabor mexicano
+            con nuestros precios especiales.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="contenedor seccion">
+
+    <div class="titulo-seccion">
+
+        <span></span>
+
+        <h2>Promociones vigentes</h2>
+
+        <span></span>
+
+    </div>
+
+
+    <div class="promociones-grid">
+
+        {% for promocion in promociones %}
+
+            <article class="oferta-card">
+
+                <div class="oferta-imagen">
+
+                    {% if promocion.imagen %}
+
+                        <img src="{{ promocion.imagen.url }}"
+                             alt="{{ promocion.nombre }}">
+
+                    {% else %}
+
+                        <img src="{% static 'restaurante/img/promociones.jpg' %}"
+                             alt="{{ promocion.nombre }}">
+
+                    {% endif %}
+
+                    <span class="oferta-etiqueta">
+
+                        <i class="fa-solid fa-tag"></i>
+
+                        Promoción especial
+
+                    </span>
+
+                </div>
+
+
+                <div class="oferta-contenido">
+
+                    <h2>{{ promocion.nombre }}</h2>
+
+                    <p>{{ promocion.descripcion }}</p>
+
+                    {% if promocion.productos.all %}
+
+                        <div class="oferta-incluye">
+
+                            <h3>Incluye:</h3>
+
+                            {% for producto in promocion.productos.all %}
+
+                                <div>
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    {{ producto.nombre }}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                    <strong class="oferta-precio">
+
+                        ${{ promocion.precio|floatformat:2 }} MXN
+
+                    </strong>
+
+                    {% if promocion.fecha_fin %}
+
+                        <p class="oferta-vigencia">
+
+                            Válida hasta el
+
+                            {{ promocion.fecha_fin|date:"d/m/Y" }}
+
+                        </p>
+
+                    {% endif %}
+
+                    {% if not user.is_staff %}
+
+                        <form method="POST"
+                              class="oferta-compra"
+                              action="{% url 'agregar_carrito' 'promocion' promocion.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="boton-vino">
+
+                                <i class="fa-solid fa-cart-plus"></i>
+
+                                Agregar promoción
+
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="estado-vacio">
+
+                <i class="fa-solid fa-tags"></i>
+
+                <h3>Próximamente nuevas promociones</h3>
+
+                <p>Estamos preparando ofertas especiales para ti.</p>
+
+                <a href="{% url 'menu' %}"
+                   class="boton-vino">
+
+                    Consultar menú
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

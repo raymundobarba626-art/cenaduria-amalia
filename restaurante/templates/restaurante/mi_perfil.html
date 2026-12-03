@@ -1,0 +1,475 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | Cenaduría Amalia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --vino: #641e1e;
+            --vino-oscuro: #45130f;
+            --dorado: #d9ae60;
+            --crema: #fff8ef;
+            --texto: #40251d;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--crema);
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--vino-oscuro);
+            border-bottom: 3px solid var(--dorado);
+        }
+
+        .encabezado {
+            max-width: 1250px;
+            margin: auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .marca {
+            color: var(--dorado);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        nav a, nav button {
+            color: white;
+            text-decoration: none;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 5px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav button:hover {
+            color: var(--dorado);
+            background: #ffffff12;
+        }
+
+        main {
+            width: 92%;
+            max-width: 850px;
+            margin: 45px auto;
+        }
+
+        .tarjeta {
+            background: white;
+            border: 1px solid #eadcc9;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 8px 25px #40251d0d;
+            margin-bottom: 25px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--vino);
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            color: #765b50;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .mensaje {
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            background: #f4ead7;
+            color: var(--vino);
+        }
+
+        .error {
+            background: #fbe4e0;
+            color: #8b2118;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .campo {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c7b6;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: 2px solid var(--dorado);
+            border-color: #a16a27;
+        }
+
+        input[readonly] {
+            background: #f7f1e9;
+            color: #80695d;
+        }
+
+        .ayuda {
+            color: #77685d;
+            font-size: 13px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .separador {
+            border: none;
+            border-top: 1px solid #e7d8c8;
+            margin: 27px 0;
+        }
+
+        .botones {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .guardar, .volver {
+            border: none;
+            border-radius: 7px;
+            padding: 13px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .guardar {
+            background: var(--vino);
+            color: white;
+        }
+
+        .guardar:hover {
+            background: var(--vino-oscuro);
+        }
+
+        .volver {
+            background: var(--dorado);
+            color: var(--vino-oscuro);
+        }
+
+        .opinion {
+            background: #fffaf3;
+            border: 1px solid #eadcc9;
+            border-left: 4px solid var(--dorado);
+            border-radius: 9px;
+            padding: 19px;
+            margin-top: 15px;
+        }
+
+        .opinion-fecha {
+            color: #927e70;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .opinion-texto {
+            color: #59463d;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .sin-opiniones {
+            background: #fffaf3;
+            border: 1px dashed #d9c5ad;
+            padding: 23px;
+            border-radius: 9px;
+            color: #80695d;
+            line-height: 1.7;
+        }
+
+        .enlace-opiniones {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--vino);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .enlace-opiniones:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: var(--vino-oscuro);
+            color: white;
+            border-top: 3px solid var(--dorado);
+            margin-top: 35px;
+        }
+
+        @media (max-width: 850px) {
+            .encabezado {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .tarjeta {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .botones {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="encabezado">
+        <div class="marca">🍲 Cenaduría Amalia</div>
+
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'menu' %}">Menú</a>
+            <a href="{% url 'horario' %}">Horario</a>
+            <a href="{% url 'contacto' %}">Contacto</a>
+            <a href="{% url 'opiniones' %}">Opiniones</a>
+
+            {% if user.is_staff %}
+                <a href="{% url 'panel_administrador' %}">Administración</a>
+            {% endif %}
+
+            <form method="POST" action="{% url 'cerrar_sesion' %}">
+                {% csrf_token %}
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- DATOS PERSONALES -->
+    <section class="tarjeta">
+
+        <h1>Mi perfil</h1>
+
+        <p class="intro">
+            Actualiza los datos de tu cuenta.
+            Los cambios se guardarán cuando pulses
+            el botón correspondiente.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'mi_perfil' %}">
+            {% csrf_token %}
+
+            <div class="campo">
+                <label for="nombre">Nombre completo</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value="{{ request.user.first_name }}"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="usuario">Nombre de usuario</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    value="{{ request.user.username }}"
+                    readonly
+                >
+                <p class="ayuda">
+                    El nombre de usuario no se puede cambiar aquí.
+                </p>
+            </div>
+
+            <div class="campo">
+                <label for="correo">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    value="{{ request.user.email }}"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="edad">Edad</label>
+                <input
+                    type="number"
+                    id="edad"
+                    name="edad"
+                    min="13"
+                    max="120"
+                    value="{{ perfil.edad|default_if_none:'' }}"
+                    required
+                >
+            </div>
+
+            <hr class="separador">
+
+            <h2>Cambiar contraseña</h2>
+
+            <p class="intro">
+                Si deseas conservar tu contraseña actual,
+                deja estos dos campos vacíos.
+            </p>
+
+            <div class="campo">
+                <label for="password">Nueva contraseña</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="new-password"
+                >
+                <p class="ayuda">
+                    Debe tener al menos 8 caracteres.
+                </p>
+            </div>
+
+            <div class="campo">
+                <label for="confirmar">Confirmar nueva contraseña</label>
+                <input
+                    type="password"
+                    id="confirmar"
+                    name="confirmar"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="botones">
+                <button class="guardar" type="submit">
+                    Guardar cambios
+                </button>
+
+                <a class="volver" href="{% url 'inicio' %}">
+                    Volver al inicio
+                </a>
+            </div>
+        </form>
+    </section>
+
+    <!-- OPINIONES DEL CLIENTE -->
+    <section class="tarjeta">
+
+        <h2>Mis opiniones</h2>
+
+        <p class="intro">
+            Aquí puedes consultar todas las opiniones
+            que has compartido con Cenaduría Amalia.
+        </p>
+
+        {% for opinion in opiniones %}
+            <article class="opinion">
+
+                <p class="opinion-fecha">
+                    Enviada el {{ opinion.fecha|date:"d/m/Y" }}
+                    a las {{ opinion.fecha|date:"H:i" }}
+                </p>
+
+                <p class="opinion-texto">
+                    {{ opinion.comentario }}
+                </p>
+
+            </article>
+
+        {% empty %}
+            <div class="sin-opiniones">
+                Todavía no has enviado ninguna opinión.
+                Nos gustaría conocer tu experiencia.
+            </div>
+        {% endfor %}
+
+        <a class="enlace-opiniones" href="{% url 'opiniones' %}">
+            Escribir una opinión →
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    © Cenaduría Amalia | Gracias por preferirnos.
+</footer>
+
+</body>
+</html>

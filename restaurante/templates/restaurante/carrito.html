@@ -1,0 +1,249 @@
+{% extends 'restaurante/base.html' %}
+{% load static %}
+
+{% block title %}
+Mi carrito | Cenaduría Amalia
+{% endblock %}
+
+{% block contenido %}
+
+<section class="carrito-hero">
+
+    <div class="contenedor">
+
+        <h1>
+            <i class="fa-solid fa-cart-shopping"></i>
+            Mi carrito
+        </h1>
+
+        <p>Revisa los platillos que has seleccionado.</p>
+
+    </div>
+
+</section>
+
+
+<section class="contenedor seccion">
+
+    {% if articulos %}
+
+        <div class="carrito-layout">
+
+            <div class="carrito-listado">
+
+                <h2>Tu selección ({{ total_cantidad }})</h2>
+
+                {% for item in articulos %}
+
+                    <article class="carrito-item">
+
+                        <div class="carrito-imagen">
+
+                            {% if item.imagen %}
+
+                                <img src="{{ item.imagen.url }}"
+                                     alt="{{ item.nombre }}">
+
+                            {% else %}
+
+                                <img src="{% static 'restaurante/img/antojitos.jpg' %}"
+                                     alt="{{ item.nombre }}">
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="carrito-info">
+
+                            <span class="producto-categoria">
+
+                                {{ item.tipo }}
+
+                            </span>
+
+                            <h3>{{ item.nombre }}</h3>
+
+                            <p>
+                                ${{ item.precio|floatformat:2 }} MXN
+                                por unidad
+                            </p>
+
+                            <form method="POST"
+                                  action="{% url 'actualizar_carrito' item.tipo item.id %}"
+                                  class="cantidad-form">
+
+                                {% csrf_token %}
+
+                                <div class="cantidad-control">
+
+                                    <button type="button"
+                                            data-cantidad="-1"
+                                            aria-label="Disminuir cantidad">
+
+                                        −
+
+                                    </button>
+
+                                    <input type="number"
+                                           name="cantidad"
+                                           value="{{ item.cantidad }}"
+                                           min="1"
+                                           max="99"
+                                           required
+                                           aria-label="Cantidad">
+
+                                    <button type="button"
+                                            data-cantidad="1"
+                                            aria-label="Aumentar cantidad">
+
+                                        +
+
+                                    </button>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="boton-actualizar">
+
+                                    Actualizar
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <div class="carrito-subtotal">
+
+                            <strong>
+                                ${{ item.subtotal|floatformat:2 }}
+                            </strong>
+
+                            <form method="POST"
+                                  action="{% url 'eliminar_carrito' item.tipo item.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="carrito-eliminar">
+
+                                    <i class="fa-solid fa-trash"></i>
+                                    Eliminar
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+
+                <div class="carrito-inferior">
+
+                    <a href="{% url 'menu' %}"
+                       class="boton-vino">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Seguir comprando
+
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'vaciar_carrito' %}"
+                          onsubmit="return confirm('¿Deseas vaciar tu carrito?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="carrito-eliminar">
+
+                            Vaciar carrito
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <aside class="resumen-compra">
+
+                <h2>Resumen del pedido</h2>
+
+                <div class="resumen-linea">
+
+                    <span>Artículos</span>
+                    <strong>{{ total_cantidad }}</strong>
+
+                </div>
+
+                <div class="resumen-linea">
+
+                    <span>Subtotal</span>
+
+                    <strong>
+                        ${{ total|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+                <div class="resumen-total">
+
+                    <span>Total</span>
+
+                    <strong>
+                        ${{ total|floatformat:2 }} MXN
+                    </strong>
+
+                </div>
+
+                <a href="{% url 'checkout' %}"
+                   class="boton-vino boton-comprar">
+
+                    Continuar pedido
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+                <p class="compra-segura">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Tu pedido se registrará directamente
+                    en nuestro sistema.
+
+                </p>
+
+            </aside>
+
+        </div>
+
+    {% else %}
+
+        <div class="estado-vacio">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <h3>Tu carrito está vacío</h3>
+
+            <p>Explora nuestro menú y elige tus platillos favoritos.</p>
+
+            <a href="{% url 'menu' %}" class="boton-vino">
+
+                Explorar menú
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

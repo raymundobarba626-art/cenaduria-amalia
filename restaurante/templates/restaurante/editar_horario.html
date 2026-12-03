@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios | Cenaduría Amalia</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8ed;
+            color: #40271f;
+        }
+        header {
+            padding: 25px;
+            text-align: center;
+            background: #702719;
+            color: white;
+        }
+        main {
+            width: 92%;
+            max-width: 650px;
+            margin: 40px auto;
+        }
+        .panel {
+            padding: 28px;
+            background: white;
+            border: 1px solid #ead9c9;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #0000000d;
+        }
+        h2 { color: #702719; }
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 13px;
+            border: 1px solid #d8c9bd;
+            border-radius: 8px;
+            font: inherit;
+            resize: vertical;
+        }
+        .boton {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #963e20;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .boton:hover { background: #702719; }
+        .secundario { background: #806b60; }
+        .mensaje {
+            padding: 12px;
+            border-radius: 8px;
+            background: #e5f6e8;
+            color: #205c2c;
+        }
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            background: #702719;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍲 Cenaduría Amalia</h1>
+        <p>Configuración de horarios</p>
+    </header>
+
+    <main>
+        <div class="panel">
+            <h2>🕒 Horario de atención</h2>
+            <p>Escribe el horario que se mostrará en la información del restaurante.</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="mensaje">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="horario">Horario del restaurante</label>
+                <textarea id="horario" name="horario" required>{% if configuracion %}{{ configuracion.horario }}{% else %}Jueves a lunes, de 7:30 p. m. a 11:00 p. m. para cenar y pedir para llevar. De 11:00 p. m. a 12:00 a. m., solo para llevar.{% endif %}</textarea>
+
+                <button class="boton" type="submit">Guardar horario</button>
+                <a class="boton secundario" href="{% url 'panel_administrador' %}">Volver</a>
+            </form>
+        </div>
+    </main>
+
+    <footer>Cenaduría Amalia · Administración</footer>
+</body>
+</html>

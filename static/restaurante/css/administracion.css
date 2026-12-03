@@ -1,0 +1,599 @@
+/* ==========================================
+   CENADURÍA AMALIA
+   PANEL DE ADMINISTRACIÓN
+========================================== */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    min-height: 85vh;
+    background: #f8f3ec;
+}
+
+
+/* BARRA LATERAL */
+
+.admin-sidebar {
+    background: #490a10;
+    color: white;
+    padding: 25px 18px;
+}
+
+.admin-marca {
+    text-align: center;
+    padding: 15px 0 25px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.admin-marca > i {
+    color: #ffc45b;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.admin-marca h2 {
+    color: #ffc45b;
+    font-size: 25px;
+}
+
+.admin-marca p {
+    font-size: 12px;
+    opacity: .75;
+    margin-top: 8px;
+}
+
+.admin-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 0;
+}
+
+.admin-avatar {
+    background: #74151d;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #ffc45b;
+}
+
+.admin-usuario small {
+    display: block;
+    opacity: .7;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-nav-titulo {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #d7b1a6;
+    margin: 20px 10px 5px;
+}
+
+.admin-nav a,
+.admin-cerrar-sesion {
+    padding: 13px 12px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: white;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.admin-nav a i {
+    width: 20px;
+    text-align: center;
+}
+
+.admin-nav a:hover {
+    background: rgba(255,255,255,.1);
+}
+
+.admin-nav a.activo {
+    background: #ffc45b;
+    color: #490a10;
+    font-weight: bold;
+}
+
+.admin-cerrar-sesion {
+    width: 100%;
+    background: transparent;
+    border: none;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.admin-cerrar-sesion:hover {
+    background: #74151d;
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+.admin-contenido {
+    min-width: 0;
+    padding: 30px;
+}
+
+.admin-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.admin-encabezado h1 {
+    color: #490a10;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.admin-encabezado p {
+    color: #87736a;
+    font-size: 14px;
+}
+
+.admin-identificador {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f0e2cf;
+    color: #74151d;
+    border-radius: 25px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* BIENVENIDA */
+
+.admin-bienvenida {
+    background: linear-gradient(
+        110deg,
+        #490a10,
+        #8d2029
+    );
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-bienvenida span {
+    color: #ffc45b;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.admin-bienvenida h2 {
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.admin-bienvenida p {
+    max-width: 550px;
+}
+
+.admin-bienvenida > i {
+    font-size: 85px;
+    color: #ffc45b;
+}
+
+
+/* ACCESOS DEL PANEL */
+
+.admin-accesos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-acceso {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e5d7c5;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(65,28,16,.07);
+    display: flex;
+    flex-direction: column;
+    transition: .2s;
+}
+
+.admin-acceso:hover {
+    transform: translateY(-4px);
+    border-color: #a33036;
+}
+
+.admin-acceso-icono {
+    background: #f6e5dc;
+    color: #74151d;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.admin-acceso h3 {
+    color: #490a10;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.admin-acceso p {
+    color: #78685b;
+    font-size: 14px;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.admin-acceso span {
+    color: #74151d;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+
+/* ESTADÍSTICAS */
+
+.admin-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-estadistica {
+    background: white;
+    border: 1px solid #e5d7c5;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+}
+
+.admin-estadistica > i {
+    font-size: 30px;
+    color: #74151d;
+}
+
+.admin-estadistica p {
+    color: #78685b;
+    font-size: 13px;
+}
+
+.admin-estadistica strong {
+    color: #490a10;
+    font-size: 32px;
+}
+
+
+/* TARJETAS */
+
+.admin-tarjeta {
+    background: white;
+    border: 1px solid #e5d7c5;
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(65,28,16,.06);
+}
+
+.admin-tarjeta h2 {
+    font-size: 25px;
+    color: #490a10;
+    margin-bottom: 25px;
+}
+
+.admin-tarjeta h2 i {
+    margin-right: 8px;
+    font-size: 21px;
+}
+
+
+/* FORMULARIOS */
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-campo {
+    min-width: 0;
+}
+
+.admin-campo label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #490a10;
+    margin-bottom: 8px;
+}
+
+.admin-campo input,
+.admin-campo textarea,
+.admin-campo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfd2c1;
+    border-radius: 9px;
+    background: #fffdf9;
+    font: inherit;
+    font-size: 14px;
+}
+
+.admin-campo textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.admin-campo input:focus,
+.admin-campo textarea:focus,
+.admin-campo select:focus {
+    outline: 2px solid #ffc45b;
+    border-color: #74151d;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.admin-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.admin-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: #74151d;
+}
+
+.admin-form-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-form-acciones .boton-vino {
+    padding: 12px 23px;
+}
+
+.admin-boton-secundario {
+    background: #eee5da;
+    color: #490a10;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+.admin-formulario .errorlist {
+    color: #b32230;
+    list-style: none;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.admin-imagen-preview {
+    width: 160px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+
+/* TABLAS */
+
+.admin-tabla-contenedor {
+    overflow-x: auto;
+}
+
+.admin-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+    text-align: left;
+}
+
+.admin-tabla th {
+    background: #f4e9db;
+    color: #490a10;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.admin-tabla td {
+    padding: 15px;
+    border-bottom: 1px solid #eee6dc;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.admin-tabla td small {
+    display: block;
+    color: #87736a;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.admin-tabla-imagen,
+.admin-imagen-vacia {
+    width: 80px;
+    height: 60px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.admin-imagen-vacia {
+    background: #f4e9db;
+    color: #74151d;
+    display: grid;
+    place-items: center;
+}
+
+.admin-tabla-vacia {
+    text-align: center;
+    color: #87736a;
+    padding: 35px !important;
+}
+
+.admin-tabla-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.accion-editar,
+.accion-eliminar,
+.accion-estado {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    border: none;
+    font-size: 14px;
+}
+
+.accion-editar {
+    color: #946009;
+    background: #fff0ca;
+}
+
+.accion-eliminar {
+    color: #b32230;
+    background: #ffe3e5;
+}
+
+.accion-estado {
+    color: #398237;
+    background: #e2f2e0;
+}
+
+.accion-editar:hover,
+.accion-eliminar:hover,
+.accion-estado:hover {
+    filter: brightness(.92);
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 1100px) {
+
+    .admin-accesos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        padding: 20px;
+    }
+
+    .admin-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-nav-titulo {
+        grid-column: 1 / -1;
+    }
+
+    .admin-contenido {
+        padding: 20px;
+    }
+
+    .admin-identificador {
+        display: none;
+    }
+
+    .admin-bienvenida > i {
+        font-size: 50px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .admin-contenido {
+        padding: 15px;
+    }
+
+    .admin-accesos-grid,
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-estadisticas {
+        gap: 10px;
+    }
+
+    .admin-estadistica {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .admin-estadistica > i {
+        font-size: 20px;
+    }
+
+    .admin-estadistica strong {
+        font-size: 25px;
+    }
+
+    .admin-bienvenida {
+        padding: 25px;
+    }
+
+    .admin-bienvenida h2 {
+        font-size: 26px;
+    }
+
+    .admin-bienvenida > i {
+        display: none;
+    }
+
+    .admin-encabezado h1 {
+        font-size: 28px;
+    }
+
+    .admin-tarjeta {
+        padding: 15px;
+    }
+
+}

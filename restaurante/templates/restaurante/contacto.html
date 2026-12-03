@@ -1,0 +1,378 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto | Cenaduría Amalia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --vino: #641e1e;
+            --vino-oscuro: #45130f;
+            --dorado: #d9ae60;
+            --crema: #fff8ef;
+            --texto: #40251d;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--crema);
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        /* ENCABEZADO */
+        header {
+            background: var(--vino-oscuro);
+            color: white;
+            border-bottom: 3px solid var(--dorado);
+            position: relative;
+            z-index: 10;
+        }
+
+        .encabezado {
+            max-width: 1250px;
+            margin: auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            color: var(--dorado);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        nav a, nav button {
+            color: #fffaf3;
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        nav a:hover, nav button:hover {
+            color: var(--dorado);
+            background: rgba(255,255,255,.08);
+        }
+
+        nav a.activo {
+            color: var(--dorado);
+            background: rgba(217,174,96,.12);
+        }
+
+        nav form {
+            display: inline;
+        }
+
+        /* CONTENIDO */
+        main {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 0 25px;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .titulo span {
+            color: #a77b39;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            color: var(--vino);
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            margin-top: 12px;
+        }
+
+        .linea {
+            width: 75px;
+            height: 3px;
+            background: var(--dorado);
+            margin: 18px auto;
+        }
+
+        .introduccion {
+            text-align: center;
+            line-height: 1.8;
+            margin: 0 auto 40px;
+            max-width: 700px;
+            color: #806c60;
+            font-size: 15px;
+        }
+
+        /* TARJETAS DE CONTACTO */
+        .contactos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid #eadcc9;
+            box-shadow: 0 12px 35px rgba(69,19,15,.07);
+            transition: .3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(69,19,15,.12);
+        }
+
+        .icono {
+            width: 55px;
+            height: 55px;
+            background: #f4e8d5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta h3 {
+            color: var(--vino);
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta p {
+            color: #806c60;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .numero {
+            color: var(--vino) !important;
+            font-size: 19px !important;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+            padding-top: 12px;
+            border-top: 1px solid #eee1d0;
+        }
+
+        /* AVISO */
+        .aviso {
+            margin-top: 30px;
+            padding: 25px 28px;
+            background: #f2e7d8;
+            border-left: 4px solid var(--dorado);
+            border-radius: 8px;
+            line-height: 1.9;
+            color: #624b3f;
+            font-size: 14px;
+        }
+
+        .aviso strong {
+            color: var(--vino);
+            font-size: 15px;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background: var(--vino-oscuro);
+            color: #fffaf3;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 80px;
+            border-top: 3px solid var(--dorado);
+            font-size: 13px;
+            letter-spacing: .5px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .encabezado {
+                flex-direction: column;
+                padding: 20px 15px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .contactos {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                margin: 40px auto;
+                padding: 0 15px;
+            }
+
+            h2 {
+                font-size: 35px;
+            }
+
+            .tarjeta {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            nav {
+                gap: 3px;
+            }
+
+            nav a, nav button {
+                font-size: 12px;
+                padding: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="encabezado">
+
+        <div class="logo">🍲 Cenaduría Amalia</div>
+
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'menu' %}">Menú</a>
+            <a href="{% url 'horario' %}">Horario</a>
+            <a href="{% url 'contacto' %}" class="activo">Contacto</a>
+            <a href="{% url 'opiniones' %}">Opiniones</a>
+            <a href="{% url 'mi_perfil' %}">Mi perfil</a>
+
+            {% if user.is_staff %}
+                <a href="{% url 'panel_administrador' %}">Administración</a>
+            {% endif %}
+
+            <form method="POST" action="{% url 'cerrar_sesion' %}">
+                {% csrf_token %}
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <div class="titulo">
+        <span>Estamos para atenderte</span>
+        <h2>Contacto</h2>
+        <div class="linea"></div>
+    </div>
+
+    <p class="introduccion">
+        Estamos a tu disposición para atender tus pedidos y resolver tus dudas.
+        Consulta los siguientes medios de contacto.
+    </p>
+
+    <section class="contactos">
+
+        <article class="tarjeta">
+            <div class="icono">📞</div>
+
+            <h3>Pedidos de Cenaduría Amalia</h3>
+
+            <p>
+                Para realizar pedidos de nuestros platillos o solicitar
+                información sobre nuestros productos, comunícate con nosotros.
+            </p>
+
+            <p class="numero">
+                {% if configuracion and configuracion.telefono_ordenes %}
+                    {{ configuracion.telefono_ordenes }}
+                {% else %}
+                    Número pendiente de registrar
+                {% endif %}
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">🛵</div>
+
+            <h3>Repartidor externo</h3>
+
+            <p>
+                Para consultar la posibilidad de un servicio de entrega,
+                puedes comunicarte directamente con el repartidor externo.
+            </p>
+
+            <p class="numero">
+                {% if configuracion and configuracion.telefono_repartidor %}
+                    {{ configuracion.telefono_repartidor }}
+                {% else %}
+                    Número pendiente de registrar
+                {% endif %}
+            </p>
+        </article>
+
+    </section>
+
+    <div class="aviso">
+        <strong>Aviso sobre el servicio de entrega:</strong>
+
+        Actualmente, Cenaduría Amalia no cuenta con servicio de reparto propio.
+        El servicio de entrega es proporcionado por un repartidor externo e
+        independiente. Por lo tanto, las tarifas, los cobros y las condiciones
+        del reparto son establecidos directamente por dicho prestador y no
+        forman parte de los precios ni de los cobros de Cenaduría Amalia.
+        Cualquier duda relacionada con el costo de entrega deberá consultarse
+        directamente con el repartidor.
+    </div>
+
+</main>
+
+<footer>
+    Cenaduría Amalia · Sabor tradicional mexicano
+</footer>
+
+</body>
+</html>

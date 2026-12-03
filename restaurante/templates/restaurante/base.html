@@ -1,0 +1,311 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Cenaduría Amalia. Auténtico sabor mexicano.">
+
+    <title>
+        {% block title %}Cenaduría Amalia{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'restaurante/css/estilos.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'restaurante/css/promociones.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'restaurante/css/carrito.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'restaurante/css/chat.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+    <header class="encabezado">
+
+        <div class="nav-contenedor">
+
+            <a href="{% url 'inicio' %}" class="marca">
+
+                <div class="marca-icono">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+
+                <div class="marca-texto">
+                    <span>Cenaduría</span>
+                    <strong>Amalia</strong>
+                </div>
+
+            </a>
+
+            <button class="menu-movil"
+                    id="menuMovil"
+                    aria-label="Abrir navegación"
+                    aria-expanded="false"
+                    aria-controls="navegacion">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <nav class="navegacion" id="navegacion">
+
+                <a href="{% url 'inicio' %}"
+                   class="{% if request.resolver_match.url_name == 'inicio' or not request.resolver_match.url_name %}activo{% endif %}">
+
+                    <i class="fa-solid fa-house"></i>
+                    Inicio
+
+                </a>
+
+                <a href="{% url 'menu' %}"
+                   class="{% if request.resolver_match.url_name == 'menu' %}activo{% endif %}">
+
+                    <i class="fa-solid fa-utensils"></i>
+                    Menú
+
+                </a>
+
+                <a href="{% url 'promociones' %}"
+                   class="{% if request.resolver_match.url_name == 'promociones' %}activo{% endif %}">
+
+                    <i class="fa-solid fa-tag"></i>
+                    Promociones
+
+                </a>
+
+                <a href="{% url 'opiniones' %}"
+                   class="{% if request.resolver_match.url_name == 'opiniones' %}activo{% endif %}">
+
+                    <i class="fa-regular fa-star"></i>
+                    Opiniones
+
+                </a>
+
+
+                {% if not user.is_staff %}
+
+                    <a href="{% url 'carrito' %}"
+                       class="nav-carrito">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Carrito
+
+                        {% if request.session.carrito %}
+
+                            <span class="contador-carrito">
+
+                                {{ request.session.carrito|length }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </a>
+
+                {% endif %}
+
+
+                {% if user.is_authenticated %}
+
+                    {% if user.is_staff %}
+
+                        <a href="{% url 'panel_administrador' %}">
+
+                            <i class="fa-solid fa-gauge-high"></i>
+
+                            Administración
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'mis_pedidos' %}">
+
+                            <i class="fa-solid fa-receipt"></i>
+
+                            Pedidos
+
+                        </a>
+
+                        <a href="{% url 'mi_perfil' %}">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            Mi cuenta
+
+                        </a>
+
+                    {% endif %}
+
+
+                    <form method="POST"
+                          action="{% url 'cerrar_sesion' %}"
+                          class="form-salir">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="boton-salir">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                            Salir
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        Mi cuenta
+
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    {% if messages %}
+
+        <div class="notificaciones">
+
+            {% for message in messages %}
+
+                <div class="notificacion {{ message.tags }}"
+                     role="status">
+
+                    <span>{{ message }}</span>
+
+                    <button type="button"
+                            class="cerrar-notificacion"
+                            aria-label="Cerrar notificación">
+
+                        &times;
+
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <main>
+
+        {% block contenido %}{% endblock %}
+
+    </main>
+
+
+    <footer class="pie-pagina">
+
+        <div class="footer-contenedor">
+
+            <div>
+
+                <h3>Cenaduría Amalia</h3>
+
+                <p>El auténtico sabor de la tradición mexicana.</p>
+
+                <p>
+                    Platillos preparados con dedicación y sabor casero.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Explora</h3>
+
+                <a href="{% url 'inicio' %}">Inicio</a>
+
+                <a href="{% url 'menu' %}">Nuestro menú</a>
+
+                <a href="{% url 'promociones' %}">Promociones</a>
+
+                <a href="{% url 'opiniones' %}">Opiniones</a>
+
+            </div>
+
+            <div>
+
+                <h3>Información</h3>
+
+                <a href="{% url 'horario' %}">
+
+                    <i class="fa-regular fa-clock"></i>
+                    Horarios
+
+                </a>
+
+                <a href="{% url 'contacto' %}">
+
+                    <i class="fa-solid fa-phone"></i>
+                    Contacto
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-inferior">
+
+            &copy; {% now "Y" %} Cenaduría Amalia.
+            Todos los derechos reservados.
+
+        </div>
+
+    </footer>
+
+
+    <!-- CHAT FLOTANTE -->
+
+    {% include 'restaurante/chat_widget.html' %}
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{% static 'restaurante/js/principal.js' %}"
+            defer></script>
+
+    <script src="{% static 'restaurante/js/carrito.js' %}"
+            defer></script>
+
+    <script src="{% static 'restaurante/js/chat.js' %}"
+            defer></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

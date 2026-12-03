@@ -1,0 +1,166 @@
+{% if not user.is_staff %}
+
+<div class="chat-widget"
+     id="chatWidget"
+     data-mensajes="{% url 'chat_cliente_mensajes' %}"
+     data-enviar="{% url 'chat_cliente_enviar' %}"
+     data-no-leidos="{% url 'chat_cliente_no_leidos' %}"
+     data-leer="{% url 'chat_cliente_leer' %}"
+     data-autenticado="{{ user.is_authenticated|yesno:'true,false' }}">
+
+    <!-- MENSAJE FLOTANTE -->
+
+    <div class="chat-invitacion" id="chatInvitacion">
+
+        <strong>¡Chatea con nosotros!</strong>
+
+        <span>Resuelve tus dudas aquí.</span>
+
+    </div>
+
+
+    <!-- BOTÓN FLOTANTE -->
+
+    <button type="button"
+            class="chat-flotante"
+            id="abrirChat"
+            aria-label="Abrir chat"
+            aria-controls="ventanaChat"
+            aria-expanded="false">
+
+        <i class="fa-regular fa-comment-dots"></i>
+
+        <span class="chat-contador"
+              id="contadorChat"
+              hidden>0</span>
+
+    </button>
+
+
+    <!-- VENTANA DEL CHAT -->
+
+    <section class="chat-ventana"
+             id="ventanaChat"
+             aria-label="Chat de atención al cliente"
+             hidden>
+
+        <div class="chat-encabezado">
+
+            <div class="chat-avatar">
+
+                <i class="fa-solid fa-bowl-food"></i>
+
+            </div>
+
+            <div class="chat-encabezado-info">
+
+                <h3>Cenaduría Amalia</h3>
+
+                <span>Atención al cliente</span>
+
+            </div>
+
+            <button type="button"
+                    id="cerrarChat"
+                    class="chat-cerrar"
+                    aria-label="Cerrar chat">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        {% if user.is_authenticated %}
+
+            <div class="chat-mensajes"
+                 id="chatMensajes"
+                 role="log"
+                 aria-live="polite">
+
+                <div class="chat-bienvenida">
+
+                    <i class="fa-solid fa-hand-sparkles"></i>
+
+                    <p>
+                        ¡Hola! Bienvenido a Cenaduría Amalia.
+                        ¿En qué podemos ayudarte?
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <p class="chat-error"
+               id="chatError"
+               role="status"></p>
+
+
+            <form class="chat-formulario"
+                  id="chatFormulario">
+
+                {% csrf_token %}
+
+                <input type="text"
+                       id="chatContenido"
+                       name="contenido"
+                       placeholder="Escribe un mensaje..."
+                       maxlength="2000"
+                       autocomplete="off"
+                       aria-label="Escribe un mensaje"
+                       required>
+
+                <button type="submit"
+                        aria-label="Enviar mensaje">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+            </form>
+
+
+        {% else %}
+
+            <div class="chat-iniciar-sesion">
+
+                <i class="fa-regular fa-comments"></i>
+
+                <h3>¡Hola!</h3>
+
+                <p>
+                    Inicia sesión para conversar
+                    directamente con nosotros.
+                </p>
+
+                <a href="{% url 'login' %}"
+                   class="boton-vino">
+
+                    Iniciar sesión
+
+                </a>
+
+                <a href="{% url 'registro' %}">
+
+                    Crear una cuenta
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="chat-pie">
+
+            Cenaduría Amalia · Conversación privada
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endif %}
