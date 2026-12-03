@@ -1,0 +1,496 @@
+/* ==========================================
+   CENADURÍA AMALIA
+   CHAT Y MENSAJERÍA
+========================================== */
+
+.chat-widget {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 500;
+}
+
+.chat-widget [hidden] {
+    display: none !important;
+}
+
+
+/* BOTÓN FLOTANTE */
+
+.chat-flotante {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a33036, #490a10);
+    color: white;
+    border: 0;
+    display: grid;
+    place-items: center;
+    font-size: 33px;
+    box-shadow: 0 7px 25px rgba(73, 10, 16, .30);
+    transition: .2s;
+}
+
+.chat-flotante:hover {
+    transform: translateY(-4px);
+}
+
+.chat-contador,
+.chat-pendientes,
+.admin-chat-contador {
+    background: #d82335;
+    color: white;
+    min-width: 23px;
+    height: 23px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 20px;
+    padding: 3px 7px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.chat-contador {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+}
+
+.admin-chat-contador[hidden] {
+    display: none !important;
+}
+
+.chat-invitacion {
+    position: absolute;
+    right: 84px;
+    bottom: 8px;
+    width: 190px;
+    background: white;
+    padding: 13px 16px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.13);
+}
+
+.chat-invitacion strong {
+    display: block;
+    color: #74151d;
+    font-size: 14px;
+}
+
+.chat-invitacion span {
+    display: block;
+    color: #78685b;
+    font-size: 12px;
+}
+
+
+/* VENTANA DEL CLIENTE */
+
+.chat-ventana {
+    position: absolute;
+    right: 0;
+    bottom: 83px;
+    width: 355px;
+    height: min(480px, calc(100dvh - 135px));
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,.20);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5d7c5;
+}
+
+.chat-encabezado {
+    background: linear-gradient(110deg, #490a10, #74151d);
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+}
+
+.chat-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffc45b;
+    color: #74151d;
+    font-size: 23px;
+}
+
+.chat-encabezado-info {
+    flex: 1;
+}
+
+.chat-encabezado-info h3 {
+    font-size: 19px;
+    margin-bottom: 3px;
+}
+
+.chat-encabezado-info span {
+    font-size: 12px;
+    color: #ffe1b1;
+}
+
+.chat-cerrar {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 22px;
+}
+
+
+/* MENSAJES */
+
+.chat-mensajes,
+.admin-chat-mensajes {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    background: #faf3e9;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.chat-bienvenida {
+    color: #78685b;
+    padding: 25px 12px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.chat-bienvenida i {
+    color: #74151d;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.chat-mensaje {
+    max-width: 85%;
+    padding: 10px 13px;
+    border-radius: 13px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.chat-mensaje p {
+    white-space: pre-wrap;
+}
+
+.chat-mensaje.recibido {
+    align-self: flex-start;
+    background: white;
+    color: #392a25;
+    border: 1px solid #e5d7c5;
+    border-bottom-left-radius: 3px;
+}
+
+.chat-mensaje.enviado {
+    align-self: flex-end;
+    background: #74151d;
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+
+.chat-mensaje-fecha {
+    display: block;
+    text-align: right;
+    font-size: 9px;
+    opacity: .75;
+    margin-top: 5px;
+}
+
+
+/* FORMULARIO */
+
+.chat-formulario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 12px;
+    border-top: 1px solid #e5d7c5;
+}
+
+.chat-formulario input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #dfd2c1;
+    border-radius: 25px;
+    padding: 12px 14px;
+    font-size: 13px;
+    background: #fffdf9;
+}
+
+.chat-formulario button {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: none;
+    background: #74151d;
+    color: white;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.chat-formulario button:disabled,
+.chat-formulario input:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.chat-error {
+    color: #b32230;
+    font-size: 12px;
+    padding: 0 12px;
+}
+
+.chat-error:empty {
+    display: none;
+}
+
+.chat-pie {
+    padding: 9px;
+    text-align: center;
+    font-size: 10px;
+    color: #87736a;
+    background: #f5e8dc;
+}
+
+
+/* CLIENTE SIN SESIÓN */
+
+.chat-iniciar-sesion {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 22px;
+    background: #faf3e9;
+}
+
+.chat-iniciar-sesion > i {
+    font-size: 45px;
+    color: #74151d;
+}
+
+.chat-iniciar-sesion h3 {
+    color: #490a10;
+    font-size: 25px;
+}
+
+.chat-iniciar-sesion p {
+    font-size: 14px;
+    color: #78685b;
+}
+
+.chat-iniciar-sesion a {
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   CHAT DEL ADMINISTRADOR
+========================================== */
+
+.admin-chat-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    height: 580px;
+    background: white;
+    border: 1px solid #e5d7c5;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(65,28,16,.08);
+}
+
+.admin-chat-contactos {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e5d7c5;
+    min-height: 0;
+}
+
+.admin-chat-contactos-titulo {
+    background: #f4e9db;
+    padding: 20px;
+}
+
+.admin-chat-contactos-titulo h2 {
+    color: #490a10;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.admin-chat-contactos-titulo p {
+    color: #78685b;
+    font-size: 12px;
+}
+
+#listaConversaciones {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.chat-contacto {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #eee3d7;
+    background: white;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+    padding: 17px;
+}
+
+.chat-contacto:hover {
+    background: #faf3e9;
+}
+
+.chat-contacto.activo {
+    background: #f5e4d6;
+    border-left: 4px solid #74151d;
+}
+
+.chat-contacto-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #f4e9db;
+    color: #74151d;
+}
+
+.chat-contacto-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-contacto-info strong {
+    display: block;
+    color: #490a10;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.chat-contacto-info small {
+    color: #87736a;
+    font-size: 11px;
+}
+
+.chat-lista-vacia {
+    padding: 25px 15px;
+    color: #87736a;
+    font-size: 13px;
+    text-align: center;
+}
+
+.admin-chat-conversacion {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.admin-chat-cabecera {
+    background: #74151d;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-chat-cabecera h3 {
+    font-size: 21px;
+}
+
+.admin-chat-cabecera span {
+    font-size: 12px;
+    color: #ffe1b1;
+}
+
+.admin-chat-mensajes {
+    padding: 25px;
+}
+
+.admin-chat-contador {
+    margin-left: auto;
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 1000px) {
+
+    .admin-chat-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .chat-widget {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .chat-flotante {
+        width: 58px;
+        height: 58px;
+        font-size: 28px;
+    }
+
+    .chat-ventana {
+        width: min(355px, calc(100vw - 30px));
+        bottom: 72px;
+    }
+
+    .chat-invitacion {
+        display: none;
+    }
+
+    .admin-chat-layout {
+        display: flex;
+        flex-direction: column;
+        height: 680px;
+    }
+
+    .admin-chat-contactos {
+        height: 180px;
+        flex-shrink: 0;
+        border-right: 0;
+        border-bottom: 1px solid #e5d7c5;
+    }
+
+    .admin-chat-contactos-titulo {
+        padding: 12px;
+    }
+
+    .admin-chat-conversacion {
+        flex: 1;
+    }
+
+    .admin-chat-mensajes {
+        padding: 15px;
+    }
+
+    .admin-chat-cabecera {
+        padding: 12px;
+    }
+
+}

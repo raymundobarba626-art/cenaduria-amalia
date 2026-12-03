@@ -1,0 +1,219 @@
+/* ==========================================
+   CENADURÍA AMALIA
+   PROMOCIONES
+========================================== */
+
+.promociones-hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(50, 5, 10, .95),
+            rgba(50, 5, 10, .25)
+        ),
+        url("../img/promociones.jpg");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 75px 0;
+}
+
+.promociones-hero .hero-etiqueta {
+    color: #ffc45b;
+}
+
+.promociones-hero h1 {
+    font-size: clamp(35px, 5vw, 62px);
+    margin: 15px 0;
+}
+
+.promociones-hero p {
+    max-width: 550px;
+    font-size: 17px;
+}
+
+
+/* TARJETAS DE PROMOCIONES */
+
+.promociones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.oferta-card {
+    background: #fff7eb;
+    border: 1px solid #e5d7c5;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(65, 28, 16, .10);
+    display: flex;
+    flex-direction: column;
+    transition: .2s;
+}
+
+.oferta-card:hover {
+    transform: translateY(-4px);
+}
+
+.oferta-imagen {
+    height: 240px;
+    position: relative;
+    background: #ead9be;
+}
+
+.oferta-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.oferta-etiqueta {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ffc45b;
+    color: #490a10;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 8px 15px;
+    border-radius: 25px;
+}
+
+.oferta-contenido {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.oferta-contenido h2 {
+    color: #490a10;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.oferta-contenido > p {
+    color: #78685b;
+    margin-bottom: 15px;
+}
+
+.oferta-incluye {
+    margin-bottom: 20px;
+}
+
+.oferta-incluye h3 {
+    color: #74151d;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.oferta-incluye div {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.oferta-incluye i {
+    color: #398237;
+    margin-right: 8px;
+}
+
+.oferta-precio {
+    color: #74151d;
+    font-size: 32px;
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+
+.oferta-vigencia {
+    font-size: 12px;
+}
+
+.oferta-contenido .boton-vino {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 20px;
+}
+
+
+/* SELECCIÓN DE PLATILLOS DEL ADMINISTRADOR */
+
+.seleccion-productos {
+    background: #faf5ee;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e5d7c5;
+    margin-top: 25px;
+}
+
+.seleccion-productos h3 {
+    color: #74151d;
+    margin-bottom: 10px;
+}
+
+.seleccion-productos p {
+    color: #78685b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+#id_productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#id_productos label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 12px;
+    border: 1px solid #e5d7c5;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#id_productos input {
+    width: 17px;
+    height: 17px;
+    accent-color: #74151d;
+}
+
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 1000px) {
+
+    .promociones-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #id_productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .promociones-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .promociones-hero {
+        padding: 45px 15px;
+    }
+
+    .oferta-imagen {
+        height: 200px;
+    }
+
+    #id_productos {
+        grid-template-columns: 1fr;
+    }
+
+}
