@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 # ==========================================
-# DIRECTORIO PRINCIPAL DEL PROYECTO
+# DIRECTORIO PRINCIPAL
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -36,13 +36,17 @@ if archivo_env.exists():
 
 
 # ==========================================
-# DETECTAR ENTORNO DE RENDER
+# DETECTAR RENDER Y CLOUDINARY
 # ==========================================
 
 EN_RENDER = os.environ.get("RENDER") == "true"
 
 RENDER_HOSTNAME = os.environ.get(
     "RENDER_EXTERNAL_HOSTNAME"
+)
+
+CLOUDINARY_URL = os.environ.get(
+    "CLOUDINARY_URL"
 )
 
 
@@ -118,6 +122,18 @@ INSTALLED_APPS = [
     "restaurante",
 
 ]
+
+
+if CLOUDINARY_URL:
+
+    INSTALLED_APPS.insert(
+        0,
+        "cloudinary_storage"
+    )
+
+    INSTALLED_APPS.append(
+        "cloudinary"
+    )
 
 
 # ==========================================
@@ -273,7 +289,6 @@ USE_TZ = True
 
 # ==========================================
 # ARCHIVOS ESTÁTICOS
-# CSS, JAVASCRIPT E IMÁGENES
 # ==========================================
 
 STATIC_URL = "/static/"
@@ -329,12 +344,44 @@ STORAGES = {
 }
 
 
+# ==========================================
+# WHITENOISE EN RENDER
+# ==========================================
+
 if EN_RENDER:
 
     STORAGES["staticfiles"] = {
 
         "BACKEND":
             "whitenoise.storage.CompressedStaticFilesStorage",
+
+    }
+
+
+# ==========================================
+# CLOUDINARY
+# ==========================================
+
+if CLOUDINARY_URL:
+
+    import cloudinary
+
+    cloudinary.config(
+        secure=True
+    )
+
+    CLOUDINARY_STORAGE = {
+
+        "PREFIX": "cenaduria_amalia/",
+
+        "SECURE": True,
+
+    }
+
+    STORAGES["default"] = {
+
+        "BACKEND":
+            "cloudinary_storage.storage.MediaCloudinaryStorage",
 
     }
 
