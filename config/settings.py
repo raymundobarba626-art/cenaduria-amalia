@@ -36,7 +36,7 @@ if archivo_env.exists():
 
 
 # ==========================================
-# DETECTAR RENDER Y CLOUDINARY
+# RENDER Y CLOUDINARY
 # ==========================================
 
 EN_RENDER = os.environ.get("RENDER") == "true"
@@ -113,10 +113,15 @@ if EN_RENDER:
 INSTALLED_APPS = [
 
     "django.contrib.admin",
+
     "django.contrib.auth",
+
     "django.contrib.contenttypes",
+
     "django.contrib.sessions",
+
     "django.contrib.messages",
+
     "django.contrib.staticfiles",
 
     "restaurante",
@@ -124,16 +129,18 @@ INSTALLED_APPS = [
 ]
 
 
+# Cloudinary se agrega después de staticfiles
+# para conservar el collectstatic de Django.
+
 if CLOUDINARY_URL:
 
-    INSTALLED_APPS.insert(
-        0,
-        "cloudinary_storage"
-    )
+    INSTALLED_APPS += [
 
-    INSTALLED_APPS.append(
-        "cloudinary"
-    )
+        "cloudinary",
+
+        "cloudinary_storage",
+
+    ]
 
 
 # ==========================================
@@ -189,7 +196,9 @@ TEMPLATES = [
             "django.template.backends.django.DjangoTemplates",
 
         "DIRS": [
+
             BASE_DIR / "restaurante" / "templates",
+
         ],
 
         "APP_DIRS": True,
@@ -252,23 +261,31 @@ DATABASES = {
 AUTH_PASSWORD_VALIDATORS = [
 
     {
+
         "NAME":
             "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+
     },
 
     {
+
         "NAME":
             "django.contrib.auth.password_validation.MinimumLengthValidator",
+
     },
 
     {
+
         "NAME":
             "django.contrib.auth.password_validation.CommonPasswordValidator",
+
     },
 
     {
+
         "NAME":
             "django.contrib.auth.password_validation.NumericPasswordValidator",
+
     },
 
 ]
@@ -293,12 +310,13 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
 STATICFILES_DIRS = [
 
     BASE_DIR / "static",
 
 ]
-
 
 STATICFILES_FINDERS = [
 
@@ -307,9 +325,6 @@ STATICFILES_FINDERS = [
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
 
 ]
-
-
-STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # ==========================================
