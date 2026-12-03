@@ -36,6 +36,17 @@ if archivo_env.exists():
 
 
 # ==========================================
+# DETECTAR ENTORNO DE RENDER
+# ==========================================
+
+EN_RENDER = os.environ.get("RENDER") == "true"
+
+RENDER_HOSTNAME = os.environ.get(
+    "RENDER_EXTERNAL_HOSTNAME"
+)
+
+
+# ==========================================
 # SEGURIDAD
 # ==========================================
 
@@ -44,16 +55,51 @@ SECRET_KEY = os.environ.get("SECRET_KEY")
 if not SECRET_KEY:
 
     raise ValueError(
-        "No se encontró SECRET_KEY en el archivo .env"
+        "No se encontró la variable SECRET_KEY."
     )
 
 
-DEBUG = True
+DEBUG = not EN_RENDER
+
 
 ALLOWED_HOSTS = [
+
     "127.0.0.1",
+
     "localhost",
+
 ]
+
+
+if RENDER_HOSTNAME:
+
+    ALLOWED_HOSTS.append(RENDER_HOSTNAME)
+
+
+CSRF_TRUSTED_ORIGINS = []
+
+
+if RENDER_HOSTNAME:
+
+    CSRF_TRUSTED_ORIGINS.append(
+        f"https://{RENDER_HOSTNAME}"
+    )
+
+
+if EN_RENDER:
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https"
+    )
+
+    SECURE_SSL_REDIRECT = True
+
+    SESSION_COOKIE_SECURE = True
+
+    CSRF_COOKIE_SECURE = True
+
+    SECURE_CONTENT_TYPE_NOSNIFF = True
 
 
 # ==========================================
@@ -95,6 +141,17 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 
 ]
+
+
+if EN_RENDER:
+
+    MIDDLEWARE.insert(
+
+        1,
+
+        "whitenoise.middleware.WhiteNoiseMiddleware"
+
+    )
 
 
 # ==========================================
@@ -150,7 +207,7 @@ ASGI_APPLICATION = "config.asgi.application"
 
 
 # ==========================================
-# BASE DE DATOS
+# BASE DE DATOS SQLITE
 # ==========================================
 
 DATABASES = {
@@ -160,6 +217,12 @@ DATABASES = {
         "ENGINE": "django.db.backends.sqlite3",
 
         "NAME": BASE_DIR / "db.sqlite3",
+
+        "OPTIONS": {
+
+            "timeout": 20,
+
+        },
 
     }
 
@@ -221,8 +284,6 @@ STATICFILES_DIRS = [
 
 ]
 
-# Buscar archivos estáticos tanto en la carpeta
-# principal como dentro de las aplicaciones.
 
 STATICFILES_FINDERS = [
 
@@ -231,6 +292,7 @@ STATICFILES_FINDERS = [
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
 
 ]
+
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
@@ -242,6 +304,39 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / "media"
+
+
+# ==========================================
+# ALMACENAMIENTO DE ARCHIVOS
+# ==========================================
+
+STORAGES = {
+
+    "default": {
+
+        "BACKEND":
+            "django.core.files.storage.FileSystemStorage",
+
+    },
+
+    "staticfiles": {
+
+        "BACKEND":
+            "django.contrib.staticfiles.storage.StaticFilesStorage",
+
+    },
+
+}
+
+
+if EN_RENDER:
+
+    STORAGES["staticfiles"] = {
+
+        "BACKEND":
+            "whitenoise.storage.CompressedStaticFilesStorage",
+
+    }
 
 
 # ==========================================
